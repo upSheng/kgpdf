@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KG PDF</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <main class="app-shell">
+      <header class="topbar" id="topbar" data-tauri-drag-region="deep">
+        <div class="brand" data-tauri-drag-region="deep">
+          <span class="brand-mark" data-tauri-drag-region>K</span>
+          <div data-tauri-drag-region="deep">
+            <h1 data-tauri-drag-region>KG PDF</h1>
+            <p id="file-name" data-tauri-drag-region>正在载入 kk.pdf</p>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-label="阅读器操作">
+          <label class="file-button" for="pdf-file">打开 PDF</label>
+          <input id="pdf-file" type="file" accept="application/pdf,.pdf" />
+        </div>
+      </header>
+
+      <section class="reader-frame" id="reader-frame">
+        <div class="pdf-stage" id="pdf-stage" aria-live="polite"></div>
+        <div class="reader-status" id="reader-status">正在渲染 PDF</div>
+      </section>
+
+      <aside class="control-panel" id="control-panel">
+        <div class="control-group">
+          <label for="opacity">内容强度</label>
+          <div class="range-row">
+            <input id="opacity" type="range" min="3" max="100" value="64" />
+            <span id="opacity-value">64%</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="ink-color">内容颜色</label>
+          <div class="color-row">
+            <input id="ink-color" type="color" value="#6f7b72" />
+            <span id="ink-color-value">#6F7B72</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="panel">控件透明度</label>
+          <div class="range-row">
+            <input id="panel" type="range" min="0" max="85" value="42" />
+            <span id="panel-value">42%</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="contrast">内容对比度</label>
+          <div class="range-row">
+            <input id="contrast" type="range" min="25" max="140" value="88" />
+            <span id="contrast-value">88%</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
